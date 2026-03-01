@@ -72,8 +72,8 @@ export default function SchedulePage() {
                             key={day}
                             onClick={() => setActiveDay(day)}
                             className={`flex-shrink-0 snap-center px-8 py-3 text-sm tracking-[2px] uppercase font-semibold transition-all duration-300 border ${activeDay === day
-                                    ? "bg-[#E6C36A] text-[#2D090E] border-[#E6C36A]"
-                                    : "bg-transparent text-[#E6C36A] border-[#E6C36A]/30 hover:border-[#E6C36A]"
+                                ? "bg-[#E6C36A] text-[#2D090E] border-[#E6C36A]"
+                                : "bg-transparent text-[#E6C36A] border-[#E6C36A]/30 hover:border-[#E6C36A]"
                                 }`}
                         >
                             Day {day}
