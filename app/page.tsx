@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 export default function HomePage() {
   return (
@@ -21,7 +22,7 @@ export default function HomePage() {
 
           {/* Simplified Navigation */}
           <nav className="flex gap-10 text-[13px] uppercase tracking-[2px] font-semibold text-[#FDF8ED]/80">
-            <a href="#" className="hover:text-[#E6C36A] transition-colors">Events</a>
+            <a href="#events" className="hover:text-[#E6C36A] transition-colors">Events</a>
             <a href="#" className="hover:text-[#E6C36A] transition-colors">Sponsors</a>
           </nav>
 
@@ -52,10 +53,10 @@ export default function HomePage() {
           </p>
 
           <div className="mt-12 flex flex-col md:flex-row gap-6 justify-center">
-            <button className="bg-[#E6C36A] text-[#2D090E] px-10 py-4 rounded-sm font-bold uppercase tracking-widest text-sm hover:scale-105 transition-transform">
+            {/* Updated Link to go to the new schedule page */}
+            <Link href="/schedule" className="bg-[#E6C36A] text-[#2D090E] px-10 py-4 rounded-sm font-bold uppercase tracking-widest text-sm hover:scale-105 transition-transform">
               Explore Schedule
-            </button>
-            {/* Updated Teaser Link */}
+            </Link>
             <a
               href="https://www.instagram.com/reel/DU8dVJzjwv6/?igsh=emdjMXpydGE0OWJ6"
               target="_blank"
@@ -103,31 +104,29 @@ export default function HomePage() {
       </section>
 
       {/* ================= PERFORMANCE CATEGORIES ================= */}
-      <section className="py-32 px-6 bg-[url('https://www.transparenttextures.com/patterns/black-linen.png')]">
+      <section id="events" className="py-32 px-6 bg-[url('https://www.transparenttextures.com/patterns/black-linen.png')]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-20">
-            <h2 className="font-[var(--font-playfair)] text-5xl text-[#E6C36A] mb-4">The Grand Stages</h2>
+            <h2 className="font-[var(--font-playfair)] text-5xl text-[#E6C36A] mb-4">The Grand Events</h2>
             <div className="h-1 w-24 bg-[#E6C36A] mx-auto"></div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { title: "Swar-Laya", desc: "Music & Vocal Expression" },
-              { title: "Nritya-Shakti", desc: "Dance & Movement" },
-              { title: "Rangmanch", desc: "Theatre & Storytelling" },
-              { title: "Aakriti", desc: "Fashion & Visual Arts" },
-              { title: "Kalam-kaar", desc: "Literature & Spoken Word" },
-              { title: "Sangam", desc: "Cultural Fusion Acts" },
+              { title: "Academic Events", desc: "Intellectual & Educational", link: "/events/academic" },
+              { title: "Sports Events", desc: "Athletics & Competitions", link: "/events/sports" },
+              { title: "Cultural Events", desc: "Arts, Music & Performance", link: "/events/cultural" },
             ].map((item, i) => (
-              <div
+              <Link
+                href={item.link}
                 key={i}
-                className="group relative bg-[#3d0d14]/40 border border-[#E6C36A]/10 p-10 hover:border-[#E6C36A]/50 transition-all duration-500 overflow-hidden"
+                className="block group relative bg-[#3d0d14]/40 border border-[#E6C36A]/10 p-10 hover:border-[#E6C36A]/50 transition-all duration-500 overflow-hidden cursor-pointer"
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-[#E6C36A]/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:translate-x-4 group-hover:-translate-y-4 transition-transform"></div>
                 <h4 className="text-[#E6C36A] font-[var(--font-playfair)] text-3xl mb-2">{item.title}</h4>
                 <p className="text-[#FDF8ED]/50 uppercase text-xs tracking-widest">{item.desc}</p>
                 <div className="mt-8 h-[1px] w-0 bg-[#E6C36A] group-hover:w-full transition-all duration-700"></div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
